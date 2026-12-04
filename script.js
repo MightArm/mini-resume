@@ -8,6 +8,54 @@
   document.documentElement.classList.add("js-ready");
 
   // ------------------------------------------------------------
+  // Theme toggle (dark is the default, light is persisted)
+  // ------------------------------------------------------------
+  var root = document.documentElement;
+  var themeToggle = document.querySelector(".theme-toggle");
+  var themeState = themeToggle.querySelector(".theme-state");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var themeTimer = null;
+
+  function currentTheme() {
+    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
+
+  function applyTheme(theme, animate) {
+    if (animate) {
+      root.classList.add("theme-transition");
+      window.clearTimeout(themeTimer);
+      // Force the transition styles to apply before the colours change.
+      void root.offsetWidth;
+      themeTimer = window.setTimeout(function () {
+        root.classList.remove("theme-transition");
+      }, 500);
+    }
+
+    root.setAttribute("data-theme", theme);
+
+    var isLight = theme === "light";
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+    themeToggle.title = isLight ? "Switch to dark theme" : "Switch to light theme";
+    themeToggle.setAttribute("aria-label", themeToggle.title);
+    themeState.textContent = theme;
+
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isLight ? "#f4f7fb" : "#0b1120");
+    }
+
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (e) { /* storage unavailable */ }
+  }
+
+  applyTheme(currentTheme(), false);
+
+  themeToggle.addEventListener("click", function () {
+    applyTheme(currentTheme() === "light" ? "dark" : "light", true);
+    blip();
+  });
+
+  // ------------------------------------------------------------
   // Sound (Web Audio API, no audio files, off by default)
   // ------------------------------------------------------------
   var soundToggle = document.querySelector(".sound-toggle");

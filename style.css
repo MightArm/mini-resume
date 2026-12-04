@@ -3,6 +3,7 @@
 
 /* --- Design tokens --- */
 :root {
+  color-scheme: dark;
   --bg: #0b1120;
   --bg-surface: #111827;
   --text: #e0f2fe;
@@ -12,8 +13,48 @@
   --accent-dark: #fbbf24;
   --ink: #0b1120;
   --muted: #5eead4;
+  --bubble: #16213e;
   --border-width: 4px;
   --shadow-offset: 6px;
+}
+
+/* Formal light theme: cool paper, deep navy ink, refined gold accent. */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --bg-surface: #ffffff;
+  --text: #0f172a;
+  --text-dim: #1e4b6b;
+  --border: #0284c7;
+  --accent: #b45309;
+  --accent-dark: #92400e;
+  --ink: #0b1120;
+  --muted: #0f766e;
+  --bubble: #e0f2fe;
+}
+
+/* Cross-fade every themeable colour while switching. */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease !important;
+  transition-delay: 0s !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: none !important;
+  }
 }
 
 /* --- Base --- */
@@ -87,6 +128,11 @@ body {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  transition: opacity 0.45s ease;
+}
+
+[data-theme="light"] .starfield {
+  opacity: 0;
 }
 
 .star {
@@ -183,6 +229,7 @@ h2 {
   width: 1.5rem;
   height: 1.5rem;
   display: block;
+  fill: var(--accent);
 }
 
 .save-point:focus-visible {
@@ -222,6 +269,10 @@ h2 {
   transform: translatey(0);
 }
 
+[data-theme="light"] .saved-msg {
+  color: #ffffff;
+}
+
 .sparkle {
   position: absolute;
   inset-block-start: 50%;
@@ -256,6 +307,10 @@ h2 {
   pointer-events: none;
   z-index: 50;
   box-shadow: 4px 4px 0 0 var(--ink);
+}
+
+.scroll-indicator svg {
+  fill: var(--border);
 }
 
 /* --- Sound toggle --- */
@@ -294,6 +349,49 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
   .sound-toggle:hover { transform: none; }
+}
+
+/* --- Theme toggle --- */
+.theme-toggle {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline-start: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--border);
+  box-shadow: 5px 5px 0 0 var(--ink);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  padding: 0;
+  z-index: 60;
+}
+
+.theme-toggle svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: block;
+}
+
+.theme-toggle .theme-icon-moon { display: none; }
+[data-theme="light"] .theme-toggle .theme-icon-sun { display: none; }
+[data-theme="light"] .theme-toggle .theme-icon-moon { display: block; }
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-toggle:hover {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle:hover { transform: none; }
 }
 
 /* --- Music player --- */
@@ -370,6 +468,7 @@ h2 {
   height: 1.5rem;
   flex-shrink: 0;
   display: block;
+  stroke: currentColor;
 }
 
 .link-btn:focus-visible {
@@ -433,7 +532,7 @@ footer {
 }
 
 .hero-bubble {
-  background: #16213e;
+  background: var(--bubble);
   border: var(--border-width) solid var(--border);
   box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--ink);
   padding: 0.9rem 1.1rem;
@@ -658,6 +757,7 @@ footer {
   width: 14px;
   height: 14px;
   flex-shrink: 0;
+  stroke: currentColor;
 }
 
 .hero-scroll-hint {
@@ -674,6 +774,7 @@ footer {
 .hero-scroll-hint svg {
   width: 12px;
   height: 12px;
+  fill: var(--border);
 }
 /* Initial/hidden states for JS-driven animation */
 .js-ready .hero-label,
