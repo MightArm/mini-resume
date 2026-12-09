@@ -1,10 +1,10 @@
-# Muhammad Arman Nazari — MightArm
+# Mighty
 
 A plain static personal website (HTML/CSS/vanilla JS only) with a pixel-art, chill-blue theme. No framework, no build step, no dependencies, no `package.json`. Designed to be pushed to GitHub and imported into Vercel.
 
 ## Who it's for
 
-Muhammad Arman Nazari (Persian: محمد آرمان نظری), computer science student at Amirkabir University of Technology (AUT), Iran. Online handle: MightArm.
+Right now me.
 
 ## Repository contents
 
