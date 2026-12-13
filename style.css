@@ -92,7 +92,7 @@ body {
     radial-gradient(rgba(61, 90, 108, 0.05) 1px, transparent 1px),
     radial-gradient(circle at 12% 6%, rgba(125, 211, 252, 0.22), transparent 45%),
     radial-gradient(circle at 92% 2%, rgba(251, 191, 36, 0.12), transparent 40%),
-    linear-gradient(180deg, #f8fbfd 0%, #eef4f8 55%, #e7eff5 100%);
+    linear-gradient(180deg, #ffedef 0%, #f3f3ff 55%, #ecf7ff 100%);
   background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
   background-attachment: fixed;
 }
@@ -164,7 +164,7 @@ body {
   --decor-line-soft: rgba(92, 138, 168, 0.18);
   --decor-square: #7ea6bf;
   --decor-square-accent: #c2703a;
-  --decor-star: #5c8aa8;
+  --decor-star: #a8a25c;
   --decor-planet: #7ea6bf;
   --decor-planet-light: #c7dfec;
   --decor-planet-dark: #3d5a6c;
