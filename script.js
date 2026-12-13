@@ -8,7 +8,7 @@
   document.documentElement.classList.add("js-ready");
 
   // ------------------------------------------------------------
-  // Theme toggle (dark is the default, light is persisted)
+  // Theme toggle (light is the default, dark is persisted)
   // ------------------------------------------------------------
   var root = document.documentElement;
   var themeToggle = document.querySelector(".theme-toggle");
@@ -17,7 +17,7 @@
   var themeTimer = null;
 
   function currentTheme() {
-    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
 
   function applyTheme(theme, animate) {
@@ -40,7 +40,7 @@
     themeState.textContent = theme;
 
     if (themeMeta) {
-      themeMeta.setAttribute("content", isLight ? "#f4f7fb" : "#0b1120");
+      themeMeta.setAttribute("content", isLight ? "#eef4f8" : "#0b1120");
     }
 
     try {

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Muhammad Arman Nazari (Armight) — computer science student at AUT. Translator and localizer of tech articles for aero-tech.ir and itresan.com. Enthusiastic about AI, computer science, and programming.">
-  <meta name="theme-color" content="#0b1120">
+  <meta name="theme-color" content="#eef4f8">
   <meta property="og:title" content="Muhammad Arman Nazari — Armight">
   <meta property="og:description" content="Computer science student at AUT. Translator and localizer of tech articles. Enthusiastic about AI, CS, and programming.">
   <meta property="og:type" content="website">
@@ -17,14 +17,14 @@
   <link rel="preload" as="font" href="fonts/Vazirmatn-variable.woff2" type="font/woff2" crossorigin="anonymous">
   <link rel="stylesheet" href="style.css">
   <script>
-    // Apply the saved theme before first paint to avoid a flash.
+    // Light is the default. Apply a saved dark preference before first paint
+    // so the page never flashes the wrong theme.
     (function () {
       try {
-        if (localStorage.getItem("theme") === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
-          var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", "#f4f7fb");
-        }
+        var theme = localStorage.getItem("theme") === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "light" ? "#eef4f8" : "#0b1120");
       } catch (e) { /* storage unavailable */ }
     })();
   </script>
@@ -44,7 +44,7 @@
     <span class="music-song-name">--</span>
   </div>
 
-  <button class="theme-toggle" type="button" aria-pressed="false" title="Switch to light theme" aria-label="Switch to light theme">
+  <button class="theme-toggle" type="button" aria-pressed="true" title="Switch to dark theme" aria-label="Switch to dark theme">
     <svg class="theme-icon theme-icon-sun" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
       <rect x="7" y="1" width="2" height="2"></rect>
       <rect x="7" y="13" width="2" height="2"></rect>
@@ -63,7 +63,7 @@
       <rect x="6" y="10" width="3" height="2"></rect>
       <rect x="8" y="12" width="3" height="2"></rect>
     </svg>
-    <span class="visually-hidden">Theme: <span class="theme-state">dark</span></span>
+    <span class="visually-hidden">Theme: <span class="theme-state">light</span></span>
   </button>
 
   <div class="scroll-indicator" aria-hidden="true">
@@ -114,7 +114,7 @@
     </div>
     <div class="hero-reply">
       <div class="hero-avatar-wrap">
-        <img class="hero-avatar" src="images/avatar.png" alt="Arman" loading="lazy" decoding="async">
+        <img class="hero-avatar" src="images/avatar.png" alt="Arman" width="48" height="48" decoding="async">
       </div>
       <div class="hero-reply-content">
         <div class="hero-name-line">
@@ -133,11 +133,11 @@
       <li><a class="hero-card" href="#projects"><span class="hero-card-icon" aria-hidden="true">Q</span><span class="hero-card-text">Show me all of'em</span><span class="hero-card-arrow" aria-hidden="true">↓</span></a></li>
     </ul>
     <nav class="hero-links">
-      <a class="hero-link" href="mailto:armannazari.2878@gmail.com" aria-label="Email me" title="Email me"><svg class="hero-link-icon" viewBox="0 0 16 16" fill="none" stroke="#e0f2fe" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M4 4l4 3 4-3"></path><path d="M2 8h12"></path><path d="M1 2l7 5 7-5"></path></svg>Email me</a>
-      <a class="hero-link" href="https://github.com/MightArm" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile"><svg class="hero-link-icon" viewBox="0 0 16 16" fill="none" stroke="#e0f2fe" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M5 3l7 3.5L5 12l5-2.5L5 4z"></path><path d="M12 8l2 2 2-2"></path></svg>GitHub</a>
-      <a class="hero-link" href="https://itresan.com/author/m-nazari/" target="_blank" rel="noopener noreferrer" aria-label="Itresan author page" title="Itresan author page"><svg class="hero-link-icon" viewBox="0 0 16 16" fill="none" stroke="#e0f2fe" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M2 3h12v10H2z"></path><path d="M5 3l3 3 3-3"></path><path d="M12 8l2 2 2-2"></path></svg>Itresan</a>
-      <a class="hero-link" href="https://aero-tech.ir/author/ma_nazari/" target="_blank" rel="noopener noreferrer" aria-label="Aero-tech author page" title="Aero-tech author page"><svg class="hero-link-icon" viewBox="0 0 16 16" fill="none" stroke="#e0f2fe" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M2 3h12v10H2z"></path><path d="M5 10l3-3 3 3"></path><path d="M12 8l2 2 2-2"></path></svg>Aero-tech</a>
-      <a class="hero-link" href="https://t.me/mightarm" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg class="hero-link-icon" viewBox="0 0 16 16" fill="none" stroke="#e0f2fe" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M5 3l7 3.5L5 12l5-2.5L5 4z"></path><path d="M12 8l2 2 2-2"></path></svg>Telegram</a>
+      <a class="hero-link" href="mailto:armannazari.2878@gmail.com" aria-label="Email me" title="Email me"><svg class="hero-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M4 4l4 3 4-3"></path><path d="M2 8h12"></path><path d="M1 2l7 5 7-5"></path></svg>Email me</a>
+      <a class="hero-link" href="https://github.com/MightArm" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile"><svg class="hero-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M5 3l7 3.5L5 12l5-2.5L5 4z"></path><path d="M12 8l2 2 2-2"></path></svg>GitHub</a>
+      <a class="hero-link" href="https://itresan.com/author/m-nazari/" target="_blank" rel="noopener noreferrer" aria-label="Itresan author page" title="Itresan author page"><svg class="hero-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M2 3h12v10H2z"></path><path d="M5 3l3 3 3-3"></path><path d="M12 8l2 2 2-2"></path></svg>Itresan</a>
+      <a class="hero-link" href="https://aero-tech.ir/author/ma_nazari/" target="_blank" rel="noopener noreferrer" aria-label="Aero-tech author page" title="Aero-tech author page"><svg class="hero-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M2 3h12v10H2z"></path><path d="M5 10l3-3 3 3"></path><path d="M12 8l2 2 2-2"></path></svg>Aero-tech</a>
+      <a class="hero-link" href="https://t.me/mightarm" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg class="hero-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M5 3l7 3.5L5 12l5-2.5L5 4z"></path><path d="M12 8l2 2 2-2"></path></svg>Telegram</a>
     </nav>
     <div class="hero-scroll-hint" aria-hidden="true">
       <svg viewBox="0 0 8 8" fill="#7dd3fc" shape-rendering="crispEdges">
@@ -204,15 +204,15 @@
           <div class="dialogue-text">Here's where to find me.</div>
         </div>
         <ul class="link-list">
-          <li><a class="link-btn" href="mailto:armannazari.2878@gmail.com" aria-label="Email me" title="Email me"><svg viewBox="0 0 16 16" fill="none" stroke="#e0f2fe" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M4 4l4 3 4-3"></path><path d="M2 8h12"></path><path d="M1 2l7 5 7-5"></path></svg>Email</a></li>
-          <li><a class="link-btn" href="https://itresan.com/author/m-nazari/" target="_blank" rel="noopener noreferrer" aria-label="Itresan author page" title="Itresan author page"><svg viewBox="0 0 16 16" fill="none" stroke="#e0f2fe" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M2 3h12v10H2z"></path><path d="M5 3l3 3 3-3"></path></svg>Itresan</a></li>
-          <li><a class="link-btn" href="https://aero-tech.ir/author/ma_nazari/" target="_blank" rel="noopener noreferrer" aria-label="Aero-tech author page" title="Aero-tech author page"><svg viewBox="0 0 16 16" fill="none" stroke="#e0f2fe" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M2 3h12v10H2z"></path><path d="M5 10l3-3 3 3"></path></svg>Aero-tech</a></li>
-          <li><a class="link-btn" href="https://github.com/MightArm" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile"><svg viewBox="0 0 16 16" fill="none" stroke="#e0f2fe" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-4.73 0-1.05-.26-2.08-.78-3.02C15.44 5.38 12.5 3 9 3c-3.5 0-6.64 2.38-7.66 5.66C1.16 7.94 1 9.09 1 10.15c0 2.88 2.72 3.88 5.64 4.33A10.36 10.36 0 0 1 5 21c-4.17 0-7.52-2.95-7.93-6.23-.26-1.57-.7-3.21-1.18-4.78a2 2 0 0 1 .16-.32c.33-.52.77-1 1.35-1.17C5.08 8.28 7 8.68 9 9c.53.02 1.05.09 1.56.17q.285.045.57.09a14 14 0 0 1 1.33-.34c.48-.23.87-.59 1.13-1.02.24-.41.38-.85.38-1.31A2.35 2.35 0 0 0 9 7c0-.39-.07-.76-.2-1.12.22-.12.52-.17.83-.17a2 2 0 0 1 1.5.32m2 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0z"></path></svg>GitHub</a></li>
-          <li><a class="link-btn" href="https://t.me/mightarm" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 16 16" fill="none" stroke="#e0f2fe" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M5 3l7 3.5L5 12l5-2.5L5 4z"></path></svg>Telegram</a></li>
+          <li><a class="link-btn" href="mailto:armannazari.2878@gmail.com" aria-label="Email me" title="Email me"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M4 4l4 3 4-3"></path><path d="M2 8h12"></path><path d="M1 2l7 5 7-5"></path></svg>Email</a></li>
+          <li><a class="link-btn" href="https://itresan.com/author/m-nazari/" target="_blank" rel="noopener noreferrer" aria-label="Itresan author page" title="Itresan author page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M2 3h12v10H2z"></path><path d="M5 3l3 3 3-3"></path></svg>Itresan</a></li>
+          <li><a class="link-btn" href="https://aero-tech.ir/author/ma_nazari/" target="_blank" rel="noopener noreferrer" aria-label="Aero-tech author page" title="Aero-tech author page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M2 3h12v10H2z"></path><path d="M5 10l3-3 3 3"></path></svg>Aero-tech</a></li>
+          <li><a class="link-btn" href="https://github.com/MightArm" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub profile"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-4.73 0-1.05-.26-2.08-.78-3.02C15.44 5.38 12.5 3 9 3c-3.5 0-6.64 2.38-7.66 5.66C1.16 7.94 1 9.09 1 10.15c0 2.88 2.72 3.88 5.64 4.33A10.36 10.36 0 0 1 5 21c-4.17 0-7.52-2.95-7.93-6.23-.26-1.57-.7-3.21-1.18-4.78a2 2 0 0 1 .16-.32c.33-.52.77-1 1.35-1.17C5.08 8.28 7 8.68 9 9c.53.02 1.05.09 1.56.17q.285.045.57.09a14 14 0 0 1 1.33-.34c.48-.23.87-.59 1.13-1.02.24-.41.38-.85.38-1.31A2.35 2.35 0 0 0 9 7c0-.39-.07-.76-.2-1.12.22-.12.52-.17.83-.17a2 2 0 0 1 1.5.32m2 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0z"></path></svg>GitHub</a></li>
+          <li><a class="link-btn" href="https://t.me/mightarm" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path d="M5 3l7 3.5L5 12l5-2.5L5 4z"></path></svg>Telegram</a></li>
           <li>
   <a class="link-btn" href="https://t.me/KetabNegarr_bot" target="_blank"
      rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
-    <svg viewBox="0 0 16 16" fill="none" stroke="#e0f2fe"
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
          stroke-width="1.6" stroke-linecap="round"
          stroke-linejoin="round" aria-hidden="true" focusable="false">
       <path d="M8 4.5C6.5 3.2 4 3 2 3.5v9c2-.5 4.5-.3 6 1

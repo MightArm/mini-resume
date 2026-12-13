@@ -12,25 +12,28 @@
   --accent: #fde047;
   --accent-dark: #fbbf24;
   --ink: #0b1120;
+  --shadow: #0b1120;
   --muted: #5eead4;
   --bubble: #16213e;
   --border-width: 4px;
   --shadow-offset: 6px;
 }
 
-/* Formal light theme: cool paper, deep navy ink, refined gold accent. */
+/* Light theme (default): soft sky paper, deep slate ink, muted steel borders
+   and a warm amber accent. Softer shadow colour keeps the pixel look light. */
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f4f7fb;
+  --bg: #eef4f8;
   --bg-surface: #ffffff;
-  --text: #0f172a;
-  --text-dim: #1e4b6b;
-  --border: #0284c7;
+  --text: #1b2b3a;
+  --text-dim: #3d5a6c;
+  --border: #5c8aa8;
   --accent: #b45309;
   --accent-dark: #92400e;
-  --ink: #0b1120;
-  --muted: #0f766e;
-  --bubble: #e0f2fe;
+  --ink: #132437;
+  --shadow: #c9d8e2;
+  --muted: #2f6f62;
+  --bubble: #e3eef5;
 }
 
 /* Cross-fade every themeable colour while switching. */
@@ -82,6 +85,18 @@ body {
   text-align: start;
 }
 
+/* Eye-friendly light backdrop: soft sky-paper gradient with a faint pixel grid. */
+[data-theme="light"] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(rgba(61, 90, 108, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 12% 6%, rgba(125, 211, 252, 0.22), transparent 45%),
+    radial-gradient(circle at 92% 2%, rgba(251, 191, 36, 0.12), transparent 40%),
+    linear-gradient(180deg, #f8fbfd 0%, #eef4f8 55%, #e7eff5 100%);
+  background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+  background-attachment: fixed;
+}
+
 @font-face {
   font-family: "Vazirmatn";
   src: url("fonts/Vazirmatn-variable.woff2") format("woff2");
@@ -101,7 +116,7 @@ body {
   background-color: var(--bg);
   color: var(--accent);
   border: var(--border-width) solid var(--border);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--ink);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--shadow);
   text-decoration: none;
   font-weight: 800;
   font-family: inherit;
@@ -178,7 +193,7 @@ h2 {
 .dialogue-text {
   background-color: var(--bg-surface);
   border: var(--border-width) solid var(--border);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--ink);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--shadow);
   padding: 1.25rem 1rem;
   font-size: 1.05rem;
   line-height: 1.7;
@@ -217,7 +232,7 @@ h2 {
   height: 2.5rem;
   background-color: var(--bg-surface);
   border: var(--border-width) solid var(--accent);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--ink);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--shadow);
   color: var(--ink);
   cursor: pointer;
   font-family: inherit;
@@ -243,7 +258,7 @@ h2 {
 
 .save-point.saved {
   border-color: var(--accent-dark);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--ink), 0 0 0 2px var(--accent);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--shadow), 0 0 0 2px var(--accent);
 }
 
 .saved-msg {
@@ -259,7 +274,7 @@ h2 {
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
-  box-shadow: 3px 3px 0 0 var(--ink);
+  box-shadow: 3px 3px 0 0 var(--shadow);
   transform: translatey(4px);
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
@@ -306,7 +321,7 @@ h2 {
   height: 1.5rem;
   pointer-events: none;
   z-index: 50;
-  box-shadow: 4px 4px 0 0 var(--ink);
+  box-shadow: 4px 4px 0 0 var(--shadow);
 }
 
 .scroll-indicator svg {
@@ -322,7 +337,7 @@ h2 {
   height: 2.5rem;
   background-color: var(--bg-surface);
   border: var(--border-width) solid var(--border);
-  box-shadow: 5px 5px 0 0 var(--ink);
+  box-shadow: 5px 5px 0 0 var(--shadow);
   color: var(--text);
   cursor: pointer;
   display: inline-flex;
@@ -360,7 +375,7 @@ h2 {
   height: 2.5rem;
   background-color: var(--bg-surface);
   border: var(--border-width) solid var(--border);
-  box-shadow: 5px 5px 0 0 var(--ink);
+  box-shadow: 5px 5px 0 0 var(--shadow);
   color: var(--text);
   cursor: pointer;
   display: inline-flex;
@@ -407,7 +422,7 @@ h2 {
   color: var(--text-dim);
   background-color: var(--bg-surface);
   border: var(--border-width) solid var(--border);
-  box-shadow: 4px 4px 0 0 var(--ink);
+  box-shadow: 4px 4px 0 0 var(--shadow);
   padding: 0.4rem 0.6rem;
   border-radius: 6px;
 }
@@ -453,7 +468,7 @@ h2 {
   padding: 0.75rem 1rem;
   background-color: var(--bg-surface);
   border: var(--border-width) solid var(--border);
-  box-shadow: 5px 5px 0 0 var(--ink);
+  box-shadow: 5px 5px 0 0 var(--shadow);
   color: var(--text);
   text-decoration: none;
   font-weight: 800;
@@ -534,7 +549,7 @@ footer {
 .hero-bubble {
   background: var(--bubble);
   border: var(--border-width) solid var(--border);
-  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--ink);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--shadow);
   padding: 0.9rem 1.1rem;
   max-width: 60%;
   margin-inline-start: auto;
@@ -671,7 +686,7 @@ footer {
   padding: 0.85rem 1rem;
   background: var(--bg-surface);
   border: var(--border-width) solid var(--border);
-  box-shadow: 4px 4px 0 0 var(--ink);
+  box-shadow: 4px 4px 0 0 var(--shadow);
   color: var(--text);
   text-decoration: none;
   font-size: 0.9rem;
@@ -735,7 +750,7 @@ footer {
   padding: 0.5rem 0.75rem;
   background: var(--bg-surface);
   border: var(--border-width) solid var(--border);
-  box-shadow: 4px 4px 0 0 var(--ink);
+  box-shadow: 4px 4px 0 0 var(--shadow);
   color: var(--text);
   text-decoration: none;
   font-size: 0.85rem;

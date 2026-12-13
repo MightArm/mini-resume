@@ -1,6 +1,6 @@
 # Muhammad Arman Nazari — MightArm
 
-A plain static personal website (HTML/CSS/vanilla JS only) with a pixel-art, chill-blue theme. No framework, no build step, no dependencies, no `package.json`. Designed to be pushed to GitHub and imported into Vercel.
+A plain static personal website (HTML/CSS/vanilla JS only) with a pixel-art, chill-blue theme. Light mode is the default (soft sky-paper background, deep slate ink) and a light/dark switch in the bottom-left corner restores the original navy theme. The choice is saved in `localStorage`. No framework, no build step, no dependencies, no `package.json`. Designed to be pushed to GitHub and imported into Vercel.
 
 ## Who it's for
 
@@ -9,8 +9,8 @@ Muhammad Arman Nazari (Persian: محمد آرمان نظری), computer science 
 ## Repository contents
 
 - `index.html` — all visible text lives here (easy to translate to Persian later), semantic HTML, meta/Open Graph/Twitter tags, skip link, sections ("rooms"), link buttons.
-- `style.css` — pixel-art theme, Vazirmatn `@font-face`, CSS logical properties, mobile first, `prefers-reduced-motion` support.
-- `script.js` — word-by-word typewriter via `IntersectionObserver`, scroll-progress pixel heart, parallax starfield, save-point stars, optional Web Audio blip, sound toggle.
+- `style.css` — light/dark pixel-art themes (light by default), Vazirmatn `@font-face`, CSS logical properties, mobile first, `prefers-reduced-motion` support.
+- `script.js` — persistent light/dark theme toggle, word-by-word typewriter via `IntersectionObserver`, scroll-progress pixel heart, parallax starfield, save-point stars, optional Web Audio blip, sound toggle.
 - `favicon.svg` — inline-SVG pixel heart.
 - `fonts/Vazirmatn-variable.woff2` — Vazirmatn variable font (you must download this; see below). Referenced by `style.css`.
 - `fonts/README.md` — instructions for downloading the font.
