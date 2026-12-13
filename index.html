@@ -34,6 +34,35 @@
 
   <div class="starfield" aria-hidden="true" id="starfield"></div>
 
+  <!-- Quiet pixel-space decoration for the light theme, kept behind all content. -->
+  <div class="space-decor" aria-hidden="true">
+    <span class="decor-orbit decor-orbit--a"></span>
+    <span class="decor-orbit decor-orbit--b"></span>
+    <div class="decor-planet-wrap">
+      <svg class="decor-planet" viewBox="0 0 10 10" shape-rendering="crispEdges" focusable="false">
+        <rect x="3" y="1" width="4" height="1"></rect>
+        <rect x="2" y="2" width="6" height="1"></rect>
+        <rect x="1" y="3" width="8" height="4"></rect>
+        <rect x="2" y="7" width="6" height="1"></rect>
+        <rect x="3" y="8" width="4" height="1"></rect>
+        <rect class="decor-planet__light" x="2" y="3" width="2" height="1"></rect>
+        <rect class="decor-planet__light" x="2" y="4" width="1" height="1"></rect>
+        <rect class="decor-planet__dark" x="5" y="5" width="2" height="2"></rect>
+        <rect class="decor-planet__dark" x="3" y="6" width="1" height="1"></rect>
+        <rect class="decor-planet__accent" x="6" y="3" width="1" height="1"></rect>
+      </svg>
+    </div>
+    <span class="decor-square decor-square--a"></span>
+    <span class="decor-square decor-square--b"></span>
+    <span class="decor-square decor-square--c"></span>
+    <span class="decor-square decor-square--d"></span>
+    <span class="decor-star decor-star--a"></span>
+    <span class="decor-star decor-star--b"></span>
+    <span class="decor-star decor-star--c"></span>
+    <span class="decor-star decor-star--d"></span>
+    <span class="decor-star decor-star--e"></span>
+  </div>
+
   <button class="sound-toggle" type="button" aria-pressed="false" title="Sound off" aria-label="Sound off">
     <span class="icon-on" aria-hidden="true">&#128266;</span>
     <span class="icon-off" aria-hidden="true">&#128267;</span>

@@ -9,7 +9,7 @@ Muhammad Arman Nazari (Persian: محمد آرمان نظری), computer science 
 ## Repository contents
 
 - `index.html` — all visible text lives here (easy to translate to Persian later), semantic HTML, meta/Open Graph/Twitter tags, skip link, sections ("rooms"), link buttons.
-- `style.css` — light/dark pixel-art themes (light by default), Vazirmatn `@font-face`, CSS logical properties, mobile first, `prefers-reduced-motion` support.
+- `style.css` — light/dark pixel-art themes (light by default), quiet CSS-only pixel-space decorations in light mode, Vazirmatn `@font-face`, CSS logical properties, mobile first, `prefers-reduced-motion` support.
 - `script.js` — persistent light/dark theme toggle, word-by-word typewriter via `IntersectionObserver`, scroll-progress pixel heart, parallax starfield, save-point stars, optional Web Audio blip, sound toggle.
 - `favicon.svg` — inline-SVG pixel heart.
 - `fonts/Vazirmatn-variable.woff2` — Vazirmatn variable font (you must download this; see below). Referenced by `style.css`.

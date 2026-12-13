@@ -158,6 +158,241 @@ body {
   opacity: 0.6;
 }
 
+/* --- Quiet pixel-space decoration (light theme only) --- */
+.space-decor {
+  --decor-line: rgba(92, 138, 168, 0.3);
+  --decor-line-soft: rgba(92, 138, 168, 0.18);
+  --decor-square: #7ea6bf;
+  --decor-square-accent: #c2703a;
+  --decor-star: #5c8aa8;
+  --decor-planet: #7ea6bf;
+  --decor-planet-light: #c7dfec;
+  --decor-planet-dark: #3d5a6c;
+  --decor-planet-accent: #c2703a;
+
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Only in light mode, and only when there is room in the side gutters. */
+@media (min-width: 900px) {
+  [data-theme="light"] .space-decor {
+    display: block;
+  }
+}
+
+/* Pixel squares: slow floating movement. */
+.decor-square {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: var(--decor-square);
+  opacity: 0.55;
+  image-rendering: pixelated;
+  animation: decor-float 6s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+.decor-square--a {
+  inset-block-start: 24vh;
+  inset-inline-start: 3vw;
+}
+
+.decor-square--b {
+  inset-block-start: 44vh;
+  inset-inline-end: 4vw;
+  width: 6px;
+  height: 6px;
+  background-color: var(--decor-square-accent);
+  opacity: 0.5;
+  animation-duration: 5s;
+  animation-delay: -3.5s;
+}
+
+.decor-square--c {
+  inset-block-end: 22vh;
+  inset-inline-start: 7vw;
+  width: 5px;
+  height: 5px;
+  opacity: 0.42;
+  animation-duration: 7s;
+  animation-delay: -1s;
+}
+
+.decor-square--d {
+  inset-block-end: 9vh;
+  inset-inline-end: 7vw;
+  width: 9px;
+  height: 9px;
+  opacity: 0.34;
+  animation-duration: 4.5s;
+  animation-delay: -2.5s;
+}
+
+/* Tiny pixel stars: gentle opacity pulse. */
+.decor-star {
+  position: absolute;
+  width: 2px;
+  height: 6px;
+  background-color: var(--decor-star);
+  box-shadow: -2px 2px 0 0 var(--decor-star), 2px 2px 0 0 var(--decor-star);
+  opacity: 0.5;
+  image-rendering: pixelated;
+  animation: decor-pulse 7s ease-in-out infinite;
+}
+
+.decor-star--a {
+  inset-block-start: 11vh;
+  inset-inline-start: 9vw;
+}
+
+.decor-star--b {
+  inset-block-start: 28vh;
+  inset-inline-end: 6vw;
+  opacity: 0.4;
+  animation-duration: 5s;
+  animation-delay: -2s;
+}
+
+.decor-star--c {
+  inset-block-end: 30vh;
+  inset-inline-start: 4vw;
+  animation-duration: 8s;
+  animation-delay: -4s;
+}
+
+.decor-star--d {
+  inset-block-end: 21vh;
+  inset-inline-end: 10vw;
+  opacity: 0.45;
+  animation-duration: 6.5s;
+  animation-delay: -1s;
+}
+
+.decor-star--e {
+  inset-block-start: 70vh;
+  inset-inline-start: 8vw;
+  opacity: 0.4;
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+/* Orbital curves: very slow, barely-there drift. */
+.decor-orbit {
+  --orbit-angle: -18deg;
+
+  position: absolute;
+  border: 1px solid var(--decor-line-soft);
+  border-radius: 50%;
+  transform: rotate(var(--orbit-angle));
+  animation: decor-orbit-spin 150s linear infinite;
+}
+
+.decor-orbit--a {
+  inset-block-start: 14vh;
+  inset-inline-end: 2vw;
+  width: clamp(200px, 16vw, 280px);
+  aspect-ratio: 5 / 2;
+}
+
+.decor-orbit--b {
+  --orbit-angle: 20deg;
+
+  inset-block-end: 14vh;
+  inset-inline-start: 2vw;
+  width: clamp(180px, 14vw, 240px);
+  aspect-ratio: 5 / 2;
+  animation-duration: 190s;
+  animation-direction: reverse;
+}
+
+/* Small pixel-art planet: extremely subtle float. */
+.decor-planet-wrap {
+  position: absolute;
+  inset-block-start: 17vh;
+  inset-inline-end: 6vw;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  animation: decor-planet-drift 18s ease-in-out infinite;
+}
+
+.decor-planet-wrap::before {
+  content: "";
+  position: absolute;
+  width: 82px;
+  height: 26px;
+  border: 1px solid var(--decor-line);
+  border-radius: 50%;
+  transform: rotate(-16deg);
+  opacity: 0.8;
+}
+
+.decor-planet {
+  position: relative;
+  width: 40px;
+  height: 40px;
+}
+
+.decor-planet rect {
+  fill: var(--decor-planet);
+}
+
+.decor-planet .decor-planet__light {
+  fill: var(--decor-planet-light);
+}
+
+.decor-planet .decor-planet__dark {
+  fill: var(--decor-planet-dark);
+}
+
+.decor-planet .decor-planet__accent {
+  fill: var(--decor-planet-accent);
+}
+
+/* The larger orbit + planet need the wider side gutters. */
+@media (max-width: 1279px) {
+  .decor-orbit,
+  .decor-planet-wrap {
+    display: none;
+  }
+}
+
+@keyframes decor-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(3px, -7px, 0); }
+  66% { transform: translate3d(-3px, 3px, 0); }
+}
+
+@keyframes decor-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.9); }
+  50% { opacity: 0.85; transform: scale(1.08); }
+}
+
+@keyframes decor-planet-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+
+@keyframes decor-orbit-spin {
+  from { transform: rotate(var(--orbit-angle, -18deg)); }
+  to { transform: rotate(calc(var(--orbit-angle, -18deg) + 360deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decor-square,
+  .decor-star,
+  .decor-planet-wrap,
+  .decor-orbit {
+    animation: none !important;
+  }
+}
+
 /* --- Headings --- */
 h1 {
   font-size: 1.5rem;
