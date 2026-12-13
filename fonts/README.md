@@ -1,25 +1,24 @@
 # fonts/
 
-This directory should hold the self-hosted Vazirmatn variable font.
+This directory contains the self-hosted Vazirmatn variable font used by the site.
 
-The CSS in `style.css` already references `fonts/Vazirmatn-variable.woff2` via `@font-face` with `font-display: swap` and a system-font fallback stack, so the site still works if the file is missing.
+- `Vazirmatn-variable.woff2` — official variable web font, weight range 100–900.
+- `OFL.txt` — SIL Open Font License for the font.
 
-## How to add the font (required before the custom font shows)
+The font is committed so a fresh clone and the Vercel deployment render Latin and Persian text correctly. `style.css` references it through `@font-face` with `font-display: swap` and a system-font fallback stack.
 
-Download the official Vazirmatn variable font from the Vazirmatn GitHub repository (SIL Open Font License):
+## Updating the font
+
+Download the official variable web font from the Vazirmatn repository:
 
 https://github.com/rastikerdar/vazirmatn
 
-The variable web font file is located at:
+The web font file is located at:
 
-fonts/webfonts/Vazirmatn[wght].woff2
+`fonts/webfonts/Vazirmatn[wght].woff2`
 
 Direct raw URL:
 
 https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2
 
-Save it into this folder as:
-
-fonts/Vazirmatn-variable.woff2
-
-This file is intentionally not committed to the repository (see `.gitignore`). Commit only this README.
+Replace `Vazirmatn-variable.woff2` with that file, keeping the same name. Keep `OFL.txt` alongside it.

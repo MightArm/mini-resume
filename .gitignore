@@ -1,6 +1,3 @@
-# Self-hosted font (large binary). Download manually into fonts/ per fonts/README.md.
-fonts/Vazirmatn-variable.woff2
-
 # OS
 .DS_Store
 Thumbs.db

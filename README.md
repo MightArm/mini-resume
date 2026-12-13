@@ -1,6 +1,6 @@
 # Mighty
 
-A plain static personal website (HTML/CSS/vanilla JS only) with a pixel-art, chill-blue theme. Light mode is the default (soft sky-paper background, deep slate ink) and a light/dark switch in the bottom-left corner restores the original navy theme. The choice is saved in `localStorage`. No framework, no build step, no dependencies, no `package.json`. Designed to be pushed to GitHub and imported into Vercel.
+A plain static personal website (HTML/CSS/vanilla JS only) with a pixel-art, chill-blue theme. Light mode is the default (soft sky-paper background, deep slate ink), and a light/dark switch in the bottom corner restores the original navy theme. The site is bilingual: English is the default, and a compact **EN / FA** control switches to Persian without a page reload. Language and theme choices are saved independently in `localStorage`. No framework, no build step, no dependencies, no `package.json`. Designed to be pushed to GitHub and imported into Vercel.
 
 ## Who it's for
 
@@ -8,40 +8,38 @@ Right now me.
 
 ## Repository contents
 
-- `index.html` — all visible text lives here (easy to translate to Persian later), semantic HTML, meta/Open Graph/Twitter tags, skip link, sections ("rooms"), link buttons.
-- `style.css` — light/dark pixel-art themes (light by default), quiet CSS-only pixel-space decorations in light mode, Vazirmatn `@font-face`, CSS logical properties, mobile first, `prefers-reduced-motion` support.
-- `script.js` — persistent light/dark theme toggle, word-by-word typewriter via `IntersectionObserver`, scroll-progress pixel heart, parallax starfield, save-point stars, optional Web Audio blip, sound toggle.
+- `index.html` — semantic HTML, bilingual text marked with `data-i18n` / `data-i18n-html`, translated accessibility attributes, meta/Open Graph/Twitter tags, skip link, sections ("rooms"), link buttons.
+- `style.css` — light/dark pixel-art themes, quiet CSS-only pixel-space decorations in light mode, Vazirmatn `@font-face`, CSS logical properties, Persian typography/RTL refinements, mobile-first layout, `prefers-reduced-motion` support.
+- `script.js` — centralized English/Persian dictionary, language toggle and persistence, pre-paint language restore support, word-by-word typewriter via `IntersectionObserver`, scroll-progress pixel heart, parallax starfield, save-point stars, optional Web Audio blip, sound toggle, music player.
 - `favicon.svg` — inline-SVG pixel heart.
-- `fonts/Vazirmatn-variable.woff2` — Vazirmatn variable font (you must download this; see below). Referenced by `style.css`.
-- `fonts/README.md` — instructions for downloading the font.
+- `fonts/Vazirmatn-variable.woff2` — self-hosted Vazirmatn variable font (included).
+- `fonts/OFL.txt` — SIL Open Font License for the font.
+- `fonts/README.md` — font provenance/update notes.
 - `vercel.json` — `cleanUrls` plus long-cache headers for fonts and static assets.
-- `.gitignore` — ignores the font binary and OS/log files.
+- `.gitignore` — OS/log/dependency files.
 - `README.md` — this file.
 
-## The font (required step)
+## Languages (English / Persian)
 
-The `@font-face` in `style.css` already points at `fonts/Vazirmatn-variable.woff2`, but the binary is **not** in the repo (it's in `.gitignore`). Before the custom font appears, download it:
+English is the default language. The **EN / FA** button sits in the bottom corner opposite the theme switch and updates the page in place.
 
-1. Go to the official Vazirmatn repository (SIL Open Font License):
-   https://github.com/rastikerdar/vazirmatn
-2. Download the variable web font file:
-   `fonts/webfonts/Vazirmatn[wght].woff2`
-   Raw URL:
-   https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/webfonts/Vazirmatn%5Bwght%5D.woff2
-3. Save it into this repository as:
-   `fonts/Vazirmatn-variable.woff2`
-4. Commit everything else; the font file itself stays local per `.gitignore` (or add it if you prefer).
+- The translation dictionary lives near the top of `script.js` under stable flat keys (`hero.heading`, `section.about`, etc.).
+- Static copy uses `data-i18n` (plain text) or `data-i18n-html` (trusted dictionary HTML that needs `<bdi>` around Latin technical terms).
+- Accessibility text uses `data-i18n-aria-label`, `data-i18n-title`, `data-i18n-alt`, and `data-i18n-placeholder`.
+- The page title, meta description, Open Graph description/title, and Twitter description/title are updated when the language changes.
+- The choice is stored under the `lang` key in `localStorage`; the theme uses its own `theme` key, so the two preferences never reset each other.
+- A small inline script in `index.html` restores both preferences before first paint. For a saved Persian visit it also sets `lang="fa"`, `dir="rtl"`, and a short-lived no-flash guard while `script.js` applies the Persian copy.
+- Switching languages does not reload the page, touch the music player, or reset sound/theme state.
+- Persian text uses Vazirmatn (and a system Persian-capable fallback stack). Directional layout builds on the existing CSS logical properties; English names, URLs, domains, and acronyms are isolated with `bdi[dir="ltr"]` or `dir="ltr"` where needed. Decorative pixel art and avatars are never mirrored.
+- The word-reveal system splits only on whitespace, so Persian letter joining and ZWNJ (نیم‌فاصله) stay intact. Already-revealed sections update in place; unrevealed sections receive the new language before their reveal runs.
 
-The font covers both Latin and Persian, so the later Persian version needs no font change.
+## The font
 
-## Translating to Persian
+The official Vazirmatn variable font is included at `fonts/Vazirmatn-variable.woff2` (about 109 KB) so a fresh clone and the Vercel deployment render Persian correctly. It is distributed under the SIL Open Font License; see `fonts/OFL.txt`.
 
-All visible text is inside `index.html` (not in JS). To switch to Persian:
+To update it, download `fonts/webfonts/Vazirmatn[wght].woff2` from the official repository and replace the file, keeping the same filename:
 
-- Edit `index.html`: change `lang="en"` to `lang="fa"` and `dir="ltr"` to `dir="rtl"` on the `<html>` element.
-- Replace the English copy with your Persian text. Keep the Persian name wrapped in `<bdi lang="fa" dir="rtl">` in the hero.
-- CSS already uses logical properties (`margin-inline`, `padding-inline`, `inset-inline-start/end`, `text-align: start`) so the layout flips safely for RTL.
-- The typewriter reveals by whole words, so connected Persian letters work correctly.
+https://github.com/rastikerdar/vazirmatn
 
 ## How to push to GitHub
 
@@ -65,13 +63,14 @@ git push -u origin main
 
 Vercel serves the static files directly. `vercel.json` handles clean URLs and long cache headers for `/fonts` and static assets.
 
-## Performance
+## Performance and accessibility
 
-- Total weight under 60 KB excluding the font.
-- No images, no third-party or CDN requests; everything is self-hosted.
-- Semantic HTML, skip link, good heading order (`h1` → `h2`s), full keyboard navigation, visible focus states.
-- Mobile first, tested from 320 px up.
+- The HTML, CSS, and JS together are roughly 80 KB uncompressed. The self-hosted font is about 109 KB, and the local avatar is the largest asset.
+- No framework or CDN runtime dependencies; the font, icons, and images are self-hosted. The optional music player streams its tracks from the project's GitHub raw URLs.
+- Semantic HTML, skip link, good heading order (`h1` → `h2`s), full keyboard navigation, visible focus states, and translated accessible names.
+- Mobile first, tested from 320 px up in both languages.
 - Respects `prefers-reduced-motion`: text shows immediately, parallax and animations disabled.
+- Language and theme toggles are keyboard-accessible and keep their own persisted preferences.
 
 ## Music Credits
 
@@ -87,4 +86,4 @@ Special thanks to the artists who made these tracks available.
 
 ## License
 
-Site code: MIT. Font: SIL Open Font License (see upstream Vazirmatn repository).
+Site code: MIT. Font: SIL Open Font License (see `fonts/OFL.txt`).

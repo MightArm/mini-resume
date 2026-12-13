@@ -85,6 +85,18 @@ body {
   text-align: start;
 }
 
+/* No-flash guard for a restored Persian visit: script.js removes the
+   attribute as soon as the translated copy is applied. The delayed fallback
+   keeps the page visible if the script ever fails to run. */
+html[data-lang-pending="1"] body {
+  visibility: hidden;
+  animation: lang-reveal 0.01s linear 0.6s forwards;
+}
+
+@keyframes lang-reveal {
+  to { visibility: visible; }
+}
+
 /* Eye-friendly light backdrop: soft sky-paper gradient with a faint pixel grid. */
 [data-theme="light"] body {
   background-color: var(--bg);
@@ -644,6 +656,65 @@ h2 {
   .theme-toggle:hover { transform: none; }
 }
 
+/* --- Language toggle (EN / FA) --- */
+.lang-toggle {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  min-width: 3.7rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.65rem;
+  background-color: var(--bg-surface);
+  border: var(--border-width) solid var(--border);
+  box-shadow: 5px 5px 0 0 var(--shadow);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  z-index: 60;
+}
+
+.lang-toggle-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  direction: ltr;
+}
+
+.lang-option {
+  opacity: 0.42;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.lang-sep {
+  opacity: 0.35;
+}
+
+html[lang="en"] .lang-option-en,
+html[lang="fa"] .lang-option-fa {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.lang-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.lang-toggle:hover {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-toggle:hover { transform: none; }
+  .lang-option { transition: none; }
+}
+
 /* --- Music player --- */
 .music-player {
   position: fixed;
@@ -652,6 +723,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  max-width: calc(100vw - 8rem);
   font-size: 0.75rem;
   font-weight: 800;
   color: var(--text-dim);
@@ -664,10 +736,13 @@ h2 {
 
 .music-label {
   color: var(--text-dim);
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .music-song-name {
   color: var(--text);
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -762,6 +837,12 @@ footer {
   box-sizing: border-box;
 }
 
+/* Below 600px the container has less top padding, so keep the hero label
+   clear of the fixed sound/music controls. */
+@media (max-width: 599px) {
+  .hero-inner { padding-block-start: 2rem; }
+}
+
 .hero-label {
   display: inline-flex;
   align-items: center;
@@ -849,6 +930,7 @@ footer {
 
 .hero-name-fa {
   font-size: 0.72rem;
+  letter-spacing: 0;
 }
 
 .hero-heading {
@@ -866,6 +948,7 @@ footer {
 .hero-fullstop {
   color: var(--accent);
   font-weight: 800;
+  margin-inline-start: 0.12em;
 }
 
 .hero-subtitle {
@@ -1176,4 +1259,58 @@ body.hidden .hero-drift {
   .hero-typing { display: none !important; }
   .hero-scroll-hint { animation: none !important; }
   .hero-drift { transform: none !important; opacity: 1 !important; transition: none !important; }
+}
+
+/* === Persian typography and RTL refinements === */
+html[lang="fa"] body {
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, "Iranian Sans", "Noto Naskh Arabic", system-ui, sans-serif;
+  line-height: 1.8;
+}
+
+html[lang="fa"] h1,
+html[lang="fa"] h2,
+html[lang="fa"] .hero-heading,
+html[lang="fa"] .hero-name-line,
+html[lang="fa"] .hero-label,
+html[lang="fa"] .saved-msg {
+  letter-spacing: 0;
+}
+
+html[lang="fa"] .hero-label {
+  text-transform: none;
+}
+
+html[lang="fa"] .hero-heading {
+  line-height: 1.4;
+}
+
+html[lang="fa"] .dialogue-text {
+  line-height: 1.95;
+}
+
+html[lang="fa"] .hero-p {
+  line-height: 1.9;
+}
+
+html[lang="fa"] .hero-bubble {
+  line-height: 1.7;
+}
+
+html[lang="fa"] .hero-subtitle,
+html[lang="fa"] .link-btn,
+html[lang="fa"] .hero-card,
+html[lang="fa"] .hero-link,
+html[lang="fa"] .music-player {
+  line-height: 1.6;
+}
+
+html[lang="fa"] .saved-msg {
+  font-size: 0.7rem;
+}
+
+/* Keep technical words and Latin brand labels reading left-to-right inside
+   Persian prose; bdi handles the inline isolation, this keeps their rhythm. */
+html[lang="fa"] bdi[dir="ltr"] {
+  unicode-bidi: isolate;
+  white-space: nowrap;
 }
