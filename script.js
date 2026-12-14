@@ -257,6 +257,13 @@
     }
 
     root.setAttribute("data-theme", theme);
+    var heroAvatar = document.querySelector(".hero-avatar");
+
+    if (heroAvatar) {
+      heroAvatar.src = theme === "light"
+          ? heroAvatar.dataset.lightSrc
+          : "images/avatar.png";
+}
 
     var isLight = theme === "light";
     themeToggle.setAttribute("aria-pressed", String(isLight));

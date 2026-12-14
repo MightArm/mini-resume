@@ -84,6 +84,15 @@ body {
   font-weight: 400;
   text-align: start;
 }
+html[lang="en"] .dialogue-text {
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+}
+html[lang="en"] .link-btn {
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+}
+html[lang="en"] .box-title {
+    font-family: "Comic Sans MS", "Comic Sans", cursive;
+}
 
 /* No-flash guard for a restored Persian visit: script.js removes the
    attribute as soon as the translated copy is applied. The delayed fallback
